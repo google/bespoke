@@ -15,9 +15,31 @@ dependencies = [
     "litellm",
     "nicegui",
     "numpy",
+    "packaging",  # Imported at startup by litellm, but omitted from its metadata
     "pydantic",
     "ruff",
     "tenacity",
+]
+
+[tool.uv]
+exclude-dependencies = [
+    # nicegui optional/unused runtime dependencies
+    "docutils",
+    "httptools",
+    "markdown2",
+    "orjson",
+    "pygments",
+    "python-multipart",
+    "uvloop",
+    "watchfiles",
+    # litellm unused provider/feature dependencies
+    "boto3",
+    "huggingface-hub",
+    "jsonschema",
+    "tqdm",
+    # google-genai / google-auth OAuth/Vertex dependencies (bespoke uses API keys only)
+    "cryptography",
+    "pyasn1-modules",
 ]
 
 [tool.ruff]
